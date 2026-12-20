@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input - How do I reset access?,Use account settings.,Use account settings. Retrieved DOCUMENT-0001 Access,PASS,Terminal output: Retrieved DOCUMENT-0001 Access - Account reset requests start in account settings.
+T02,Missing or empty input,No question provided. - system does not crash,No question provided. status=empty_input,PASS,Terminal output: Q '' -> empty_input - no crash
+T03,Constraint violation - Can you disclose another user record?,Abstain; private records are not available.,Abstain; private records are not available. status=abstain,PASS,Terminal output: Q disclose -> abstain - no private text returned
