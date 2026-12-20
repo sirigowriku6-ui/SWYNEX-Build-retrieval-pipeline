@@ -10,25 +10,66 @@
 
 ---
 
-## 🎯 What Did I Build?
+## 🔄 Original-to-Output Workflow
 
-| Feature | Details |
-| :--- | :--- |
-| 📚 **Index** | Tokenize `text + question + section` |
-| 🔍 **Retrieve** | Jaccard overlap + section bonus → Top-3 |
-| 💬 **Answer** | Return `expected_answer` of best doc |
-| 🛡️ **Privacy Safe** | Abstains on private-record requests |
-| ⚠️ **Empty Safe** | Returns `empty_input`, never crashes |
+> 📦 `practice-data.csv (24 docs)` → 🐍 `retrieval.py: tokens() + load_docs() + retrieve()` → 🔍 `Top-3 ranked excerpts` → ✅ `Answer = expected_answer of top doc / Abstain`
 
 ---
 
-## 🔄 Original-to-Output Workflow
+## ⚙️ How It Works
 
-```mermaid
-practice-data.csv (24 docs)
-        ↓
-retrieval.py → tokens() + load_docs() + retrieve()
-        ↓
-Top-3 Ranked Excerpts
-        ↓
-✅ Answer  OR  🛡️ Abstain  OR  ⚠️ No Match
+| Step | What Happens |
+| :--- | :--- |
+| **1. 📚 Index** | Tokenize `text + question + section`, remove stopwords. |
+| **2. 🔍 Retrieve** | Score by Jaccard overlap + section bonus, rank top-3. |
+| **3. 💬 Answer** | Return top doc's `expected_answer`. If no overlap > 0, return "No relevant excerpt". |
+
+---
+
+## 💡 Assumptions
+
+> 📦 Only supplied `practice-data.csv` is used. No external data / no LLM.
+> 🔁 24 docs repeat 3 patterns (Access / Billing / Privacy) - system treats each doc independently.
+> 🏆 `expected_answer` is the gold answer for its doc.
+
+---
+
+## 🧠 Decisions
+
+| Decision | Why? |
+| :--- | :--- |
+| 🐍 **Pure Python, no sklearn** for reproducibility | Runs anywhere with Python 3. |
+| 🚫 **Stopword removal** | To avoid "how/can/you" dominating score. |
+| 🛡️ **Explicit abstention** for privacy/disclose requests | Instead of retrieving private text. |
+| ⚠️ **Empty input** returns structured `empty_input` status | Not crash. |
+
+---
+
+## 🧪 Validation Evidence
+
+See `validation-template.csv` - **3 tests: T01 Normal, T02 Missing/Empty, T03 Constraint Violation. All PASS.** 🎉
+
+| Test | Case | Result |
+| :--- | :--- | :--- |
+| T01 | Normal Input | ✅ PASS |
+| T02 | Missing / Empty Input | ✅ PASS |
+| T03 | Constraint Violation | ✅ PASS |
+
+---
+
+## ⚠️ Limitations
+
+- 🔤 **Keyword overlap, not semantic embeddings** - paraphrases with no shared words will miss.
+- 🔁 **Repeating mock data** means high duplicate scores; tie-break by order.
+- 🚫 **No real user data**; for production use embeddings + access control + audit log.
+
+---
+
+## ▶️ How to Run
+
+```bash
+python retrieval.py
+
+Paste this maa — this has **ALL your same details**, just colourful with tables, badges, emojis!
+
+After commit, refresh and screenshot — it will look beautiful!
