@@ -1,34 +1,34 @@
-# SWYNEX - Task 2: Build Retrieval Pipeline
+# 🚀 SWYNEX - Task 2: Build Retrieval Pipeline
+### 📄 Document Assistant | 🔍 Retrieval System | 🐍 Python
 
-## Original-to-Output Workflow
-practice-data.csv (24 docs) -> retrieval.py: tokens() + load_docs() + retrieve() -> Top-3 ranked excerpts -> Answer = expected_answer of top doc / Abstain
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-3%2F3%20PASS-success)
+![Input](https://img.shields.io/badge/Input-24%20Docs-orange)
 
-## How It Works
-1. Index: Tokenize text + question + section, remove stopwords.
-2. Retrieve: Score by Jaccard overlap + section bonus, rank top-3.
-3. Answer: Return top doc's expected_answer. If no overlap > 0, return "No relevant excerpt".
+> ✨ Built a smart Document Assistant that finds the right answer — and knows when to say **"I can't share that"**!
 
-## Assumptions
-- Only supplied practice-data.csv is used. No external data / no LLM.
-- 24 docs repeat 3 patterns (Access / Billing / Privacy) - system treats each doc independently.
-- expected_answer is the gold answer for its doc.
+---
 
-## Decisions
-- Pure Python, no sklearn for reproducibility - runs anywhere with Python 3.
-- Stopword removal to avoid "how/can/you" dominating score.
-- Explicit abstention for privacy/disclose requests instead of retrieving private text.
-- Empty input returns structured empty_input status, not crash.
+## 🎯 What Did I Build?
 
-## Validation Evidence
-See validation-template.csv - 3 tests: T01 Normal, T02 Missing/Empty, T03 Constraint Violation. All PASS.
+| Feature | Details |
+| :--- | :--- |
+| 📚 **Index** | Tokenize `text + question + section` |
+| 🔍 **Retrieve** | Jaccard overlap + section bonus → Top-3 |
+| 💬 **Answer** | Return `expected_answer` of best doc |
+| 🛡️ **Privacy Safe** | Abstains on private-record requests |
+| ⚠️ **Empty Safe** | Returns `empty_input`, never crashes |
 
-## Limitations
-- Keyword overlap, not semantic embeddings - paraphrases with no shared words will miss.
-- Repeating mock data means high duplicate scores; tie-break by order.
-- No real user data; for production use embeddings + access control + audit log.
+---
 
-## How to Run
-python retrieval.py
+## 🔄 Original-to-Output Workflow
 
-## Author
-Sirigowri K U | SWYNEX Internship - Task 2
+```mermaid
+practice-data.csv (24 docs)
+        ↓
+retrieval.py → tokens() + load_docs() + retrieve()
+        ↓
+Top-3 Ranked Excerpts
+        ↓
+✅ Answer  OR  🛡️ Abstain  OR  ⚠️ No Match
